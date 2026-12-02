@@ -33,8 +33,9 @@ public class XMLvalidation_DTD {
         }
     }
 
-    public void validate(String xmlFile) {
+    public boolean validate(String xmlFile) {
         isValid = true;
+
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
 
@@ -48,7 +49,7 @@ public class XMLvalidation_DTD {
 
             if (validationCheck) {
                 if (!isValid) {
-                    System.out.println("DTD파일이 유효하지 않습니다.");
+                    return false;
                 }
 
             }
@@ -62,7 +63,7 @@ public class XMLvalidation_DTD {
         } catch (IOException e) {
             e.printStackTrace();
         }
-
+        return true;
     }
 
     public void setValidate(boolean validation) {

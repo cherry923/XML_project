@@ -35,19 +35,4 @@ public class XMLvalidation_XSD {
         }
     }
 
-    public static void main(String[] args) {
-        if (args.length <= 1) {
-            System.err.println("Java XMLvalidation_XSD usage XML_file XSD_file -v");
-            System.err.println("[-v] : validation on / none : validation off");
-            System.exit(1);
-        }
-        xmlFile = args[0];
-        xsdFile = args[1];
-        if (args.length == 3) {
-            if (args[2].equals("-v")) {
-                validationCheck = true;
-            }
-        }
-        XMLvalidation_XSD vc = new XMLvalidation_XSD();
-    }
 }
